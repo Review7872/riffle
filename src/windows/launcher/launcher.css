@@ -1,0 +1,423 @@
+/* 浮窗样式 v2：所有颜色 / 圆角 / 尺寸来自 themes/skins.css 的主题变量。 */
+
+.launcher {
+  position: relative;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  border-radius: var(--riffle-window-radius);
+  border: 1px solid var(--riffle-window-border);
+  background-color: rgba(var(--riffle-window-rgb), var(--riffle-window-alpha, var(--riffle-window-alpha-base)));
+  background-image: var(--riffle-window-sheen);
+  color: var(--riffle-text);
+  font-family: var(--font-ui, var(--riffle-font-family));
+  user-select: none;
+  outline: none;
+  box-shadow: var(--riffle-window-shadow);
+  transition: background-color 160ms ease;
+}
+
+/* 「输入内容时背景变实」 */
+.launcher.is-typing {
+  background-color: rgba(var(--riffle-window-rgb), 1);
+}
+
+/* ---------- 搜索栏 ---------- */
+
+.launcher__search {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: var(--riffle-header-height);
+  padding: 0 var(--riffle-header-pad-x);
+  border-bottom: 1px solid var(--riffle-separator);
+}
+
+/* 拖动浮窗的手柄（Flow 皮肤在左、macOS 在右） */
+.launcher__grip {
+  order: 0;
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 18px;
+  height: 30px;
+  margin-left: -6px;
+  margin-right: -4px;
+  padding: 0;
+  border: none;
+  border-radius: 5px;
+  background: transparent;
+  color: var(--riffle-text-faint);
+  cursor: grab;
+  opacity: 0.6;
+  outline: none;
+  transition: opacity 120ms ease, background-color 120ms ease, color 120ms ease;
+}
+
+.launcher__grip:hover {
+  opacity: 1;
+  color: var(--riffle-text-dim);
+  background: var(--riffle-row-hover-bg);
+}
+
+.launcher__grip:active {
+  cursor: grabbing;
+}
+
+.launcher__grip:focus-visible {
+  box-shadow: inset 0 0 0 2px var(--riffle-input-focus-border);
+}
+
+:root[data-skin="macos"] .launcher__grip {
+  order: 4;
+  margin-left: -4px;
+  margin-right: -6px;
+}
+
+.launcher__input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  padding: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: var(--riffle-text);
+  font-family: inherit;
+  font-size: var(--riffle-input-size);
+  font-weight: var(--riffle-input-weight);
+  letter-spacing: var(--riffle-input-letter-spacing);
+  caret-color: var(--riffle-caret);
+  user-select: text;
+}
+
+.launcher__input::placeholder {
+  color: var(--riffle-placeholder);
+  font-weight: 400;
+}
+
+.launcher__clear {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  border: none;
+  border-radius: 50%;
+  background: var(--riffle-clear-bg);
+  color: var(--riffle-clear-text);
+  font-size: 15px;
+  line-height: 1;
+  cursor: default;
+  transition: background-color 120ms ease, color 120ms ease;
+}
+
+.launcher__clear:hover {
+  background: var(--riffle-clear-bg-hover);
+  color: var(--riffle-text);
+}
+
+.launcher__search-icon {
+  width: var(--riffle-search-icon-size);
+  height: var(--riffle-search-icon-size);
+  flex: none;
+  color: var(--riffle-search-icon);
+}
+
+/* ---------- 结果列表 ---------- */
+
+.launcher__list {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: var(--riffle-list-pad);
+  scrollbar-width: thin;
+  scrollbar-color: var(--riffle-scroll-thumb) transparent;
+}
+
+.launcher__list::-webkit-scrollbar {
+  width: 8px;
+}
+
+.launcher__list::-webkit-scrollbar-thumb {
+  border: 2px solid transparent;
+  border-radius: 8px;
+  background: var(--riffle-scroll-thumb);
+  background-clip: padding-box;
+}
+
+.launcher__list::-webkit-scrollbar-thumb:hover {
+  background: var(--riffle-scroll-thumb-hover);
+  background-clip: padding-box;
+}
+
+.row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--riffle-row-gap);
+  height: var(--riffle-row-height);
+  padding: 0 var(--riffle-row-pad-x);
+  box-sizing: border-box;
+  border-radius: var(--riffle-row-radius);
+  transition:
+    background-color 120ms var(--riffle-ease),
+    color 120ms var(--riffle-ease),
+    box-shadow 150ms var(--riffle-ease);
+}
+
+/* Win11 选中行左侧强调竖条（Flow Win11 主题同款） */
+.row-rail {
+  flex: none;
+  width: var(--riffle-rail-width);
+  height: var(--riffle-rail-height);
+  margin-left: -7px;
+  margin-right: -7px;
+  border-radius: var(--riffle-rail-radius);
+  background: var(--riffle-row-rail-bg);
+  box-shadow: var(--riffle-rail-glow);
+  opacity: 0;
+  transform: scaleY(0.35);
+  transition: opacity 150ms var(--riffle-ease), transform 150ms var(--riffle-ease);
+}
+
+.row--selected .row-rail {
+  opacity: 1;
+  transform: scaleY(1);
+}
+
+:root[data-skin="win10"] .row-rail,
+:root[data-skin="macos"] .row-rail {
+  display: none;
+}
+
+.row:hover {
+  background: var(--riffle-row-hover-bg);
+}
+
+.row--selected,
+.row--selected:hover {
+  background: var(--riffle-row-selected-bg);
+  color: var(--riffle-row-selected-text);
+  box-shadow: var(--riffle-row-selected-shadow);
+}
+
+.row-icon {
+  width: var(--riffle-row-icon-size);
+  height: var(--riffle-row-icon-size);
+  flex: none;
+  object-fit: contain;
+  filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.14));
+}
+
+.row-icon--placeholder {
+  display: inline-block;
+  border-radius: 8px;
+  background: var(--riffle-row-icon-placeholder);
+  filter: none;
+}
+
+.row-text {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.row-name {
+  font-size: var(--riffle-row-title-size);
+  font-weight: 500;
+  letter-spacing: -0.005em;
+  line-height: 1.25;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.row-name .hl {
+  background: transparent;
+  color: var(--riffle-highlight);
+  font-weight: var(--riffle-highlight-weight);
+}
+
+.row-sub {
+  font-size: var(--riffle-row-sub-size);
+  line-height: 1.3;
+  color: var(--riffle-text-dim);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.row-hint {
+  flex: none;
+  font-size: 11.5px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  font-variant-numeric: tabular-nums;
+  color: var(--riffle-text-faint);
+  white-space: nowrap;
+  transition: color 150ms var(--riffle-ease);
+}
+
+.row-hint--enter {
+  font-size: 13px;
+  font-weight: 400;
+}
+
+.row:hover .row-hint {
+  color: var(--riffle-text-dim);
+}
+
+.row--selected .row-sub {
+  color: var(--riffle-row-selected-dim);
+}
+
+.row--selected .row-name .hl {
+  color: var(--riffle-row-selected-highlight);
+}
+
+.row--selected .row-hint {
+  color: var(--riffle-row-selected-dim);
+}
+
+/* macOS 选中胶囊文字略加粗 */
+:root[data-skin="macos"] .row--selected .row-name {
+  font-weight: 500;
+}
+
+/* ---------- 空状态 ---------- */
+
+.launcher__empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 46px 36px 54px;
+  text-align: center;
+  color: var(--riffle-text-dim);
+}
+
+.launcher__empty-icon {
+  box-sizing: border-box;
+  width: 56px;
+  height: 56px;
+  padding: 14px;
+  border-radius: 50%;
+  color: var(--riffle-text-faint);
+  background: rgba(128, 128, 128, 0.09);
+}
+
+.launcher__empty-title {
+  max-width: 430px;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.launcher__empty-hint {
+  font-size: 12px;
+  color: var(--riffle-text-faint);
+}
+
+/* ---------- 自定义右键菜单 ---------- */
+
+.ctx-menu {
+  position: absolute;
+  z-index: 60;
+  min-width: 192px;
+  padding: 5px;
+  box-sizing: border-box;
+  border-radius: calc(var(--riffle-row-radius) + 2px);
+  border: 1px solid var(--riffle-popover-border);
+  background: var(--riffle-popover-bg);
+  box-shadow: var(--riffle-popover-shadow);
+  font-family: inherit;
+  animation: riffle-pop-in 130ms var(--riffle-ease);
+}
+
+.ctx-menu__item {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: 100%;
+  height: 32px;
+  padding: 0 9px;
+  box-sizing: border-box;
+  border: none;
+  border-radius: calc(var(--riffle-row-radius) - 1px);
+  background: transparent;
+  color: var(--riffle-text);
+  font: inherit;
+  font-size: 12.5px;
+  font-weight: 500;
+  text-align: left;
+  cursor: default;
+  outline: none;
+  transition: background-color 100ms ease;
+}
+
+.ctx-menu__item svg {
+  flex: none;
+  color: var(--riffle-text-dim);
+}
+
+.ctx-menu__item:hover,
+.ctx-menu__item:focus-visible {
+  background: var(--riffle-option-hover-bg);
+}
+
+.ctx-menu__label {
+  flex: 1;
+  white-space: nowrap;
+}
+
+.ctx-menu__hint {
+  flex: none;
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  color: var(--riffle-text-faint);
+}
+
+.ctx-menu__sep {
+  height: 1px;
+  margin: 5px 4px;
+  background: var(--riffle-separator);
+}
+
+.ctx-menu__item--danger {
+  color: var(--riffle-danger-text);
+}
+
+.ctx-menu__item--danger svg {
+  color: inherit;
+}
+
+/* ---------- 浮动提示 ---------- */
+
+.launcher__toast {
+  position: absolute;
+  left: 50%;
+  bottom: 16px;
+  transform: translateX(-50%);
+  max-width: calc(100% - 36px);
+  padding: 7px 15px;
+  border-radius: 999px;
+  border: 1px solid var(--riffle-toast-border);
+  background: var(--riffle-toast-bg);
+  color: var(--riffle-toast-text);
+  font-size: 12.5px;
+  line-height: 1.4;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.28);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  animation: riffle-pop-in 160ms var(--riffle-ease);
+}

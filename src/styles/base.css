@@ -1,0 +1,20 @@
+/* 全局基础样式：窗口透明，由各界面自行绘制背景（浮窗为圆角半透明卡片）。 */
+:root {
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  overflow: hidden;
+}
+
+body {
+  font-family: var(--font-ui, "Segoe UI", "Microsoft YaHei UI", "Microsoft YaHei", sans-serif);
+}

@@ -1,0 +1,850 @@
+/* ==========================================================================
+   Riffle 主题系统 v2 —— 三套差异鲜明的皮肤 × 浅色/深色
+   数值参考 Flow Launcher 实际主题资源（Win11Light.xaml / Win10System.xaml /
+   Dark.xaml / Light.xaml / BlurBlack.xaml）后重新设计。
+   切换方式：<html data-skin="win11|win10|macos" data-color-mode="light|dark">
+   ========================================================================== */
+
+:root {
+  /* ---- 默认 = Flow · Windows 11（深色） ---- */
+  --riffle-font-family: "Segoe UI Variable Display", "Segoe UI", "Microsoft YaHei UI", "Microsoft YaHei", sans-serif;
+  --riffle-font-mono: "Cascadia Mono", "Consolas", monospace;
+  --riffle-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  /* 浮窗结构 */
+  --riffle-window-radius: 12px;
+  --riffle-window-bg: rgba(32, 32, 32, 0.86);
+  --riffle-window-rgb: 32, 32, 32;
+  --riffle-window-alpha-base: 0.86;
+  --riffle-window-border: rgba(255, 255, 255, 0.09);
+  --riffle-window-shadow: 0 18px 48px rgba(0, 0, 0, 0.45);
+  --riffle-window-sheen: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.075) 0%,
+    rgba(255, 255, 255, 0.015) 14%,
+    rgba(255, 255, 255, 0) 30%
+  );
+  --riffle-header-height: 66px;
+  --riffle-header-pad-x: 24px;
+  --riffle-input-size: 24px;
+  --riffle-input-weight: 400;
+  --riffle-input-letter-spacing: -0.005em;
+  --riffle-search-icon-size: 23px;
+  --riffle-search-icon: rgba(255, 255, 255, 0.38);
+  --riffle-row-radius: 8px;
+  --riffle-row-height: 60px;
+  --riffle-row-pad-x: 16px;
+  --riffle-row-gap: 14px;
+  --riffle-row-icon-size: 36px;
+  --riffle-row-title-size: 15.5px;
+  --riffle-row-sub-size: 12.5px;
+  --riffle-list-pad: 8px 10px 12px;
+  --riffle-rail-width: 3px;
+  --riffle-rail-height: 28px;
+  --riffle-rail-radius: 2px;
+
+  /* 浮窗配色（深色） */
+  --riffle-text: #ffffff;
+  --riffle-text-dim: rgba(255, 255, 255, 0.5);
+  --riffle-text-faint: rgba(255, 255, 255, 0.32);
+  --riffle-accent: #60cdff;
+  --riffle-accent-contrast: #00202e;
+  --riffle-highlight: #6fd0ff;
+  --riffle-highlight-weight: 600;
+  --riffle-placeholder: rgba(255, 255, 255, 0.38);
+  --riffle-caret: #60cdff;
+  --riffle-separator: rgba(255, 255, 255, 0.08);
+  --riffle-row-hover-bg: rgba(255, 255, 255, 0.045);
+  --riffle-row-selected-bg: linear-gradient(90deg, rgba(255, 255, 255, 0.13), rgba(255, 255, 255, 0.065));
+  --riffle-row-selected-text: #ffffff;
+  --riffle-row-selected-dim: rgba(255, 255, 255, 0.64);
+  --riffle-row-selected-highlight: #ffffff;
+  --riffle-row-selected-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.07);
+  --riffle-row-rail-bg: #60cdff;
+  --riffle-rail-glow: 0 0 10px rgba(96, 205, 255, 0.55);
+  --riffle-row-icon-placeholder: rgba(255, 255, 255, 0.08);
+  --riffle-clear-bg: rgba(255, 255, 255, 0.08);
+  --riffle-clear-bg-hover: rgba(255, 255, 255, 0.16);
+  --riffle-clear-text: rgba(255, 255, 255, 0.6);
+  --riffle-toast-bg: rgba(44, 44, 44, 0.96);
+  --riffle-toast-text: #ffd9d3;
+  --riffle-toast-border: rgba(255, 122, 122, 0.35);
+  --riffle-scroll-thumb: rgba(255, 255, 255, 0.18);
+  --riffle-scroll-thumb-hover: rgba(255, 255, 255, 0.32);
+
+  /* 设置中心（深色） */
+  --riffle-app-bg: #202020;
+  --riffle-app-bg-image: radial-gradient(900px 460px at 88% -12%, rgba(96, 205, 255, 0.075), transparent 62%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.018), transparent 28%);
+  --riffle-sidebar-bg: #1c1c1c;
+  --riffle-sidebar-border: rgba(255, 255, 255, 0.06);
+  --riffle-sidebar-width: 232px;
+  --riffle-nav-radius: 5px;
+  --riffle-nav-text: rgba(255, 255, 255, 0.62);
+  --riffle-nav-hover-bg: rgba(255, 255, 255, 0.055);
+  --riffle-nav-active-bg: rgba(255, 255, 255, 0.08);
+  --riffle-nav-active-text: #ffffff;
+  --riffle-nav-active-weight: 600;
+  --riffle-nav-rail-bg: #60cdff;
+  --riffle-nav-rail-width: 3px;
+  --riffle-brand-mark-bg: linear-gradient(140deg, #4f8cff, #7c5cff);
+  --riffle-main-pad: 30px 40px 48px;
+  --riffle-content-max: 820px;
+  --riffle-title-size: 28px;
+  --riffle-title-weight: 600;
+  --riffle-title-letter-spacing: -0.01em;
+  --riffle-subtitle-size: 13px;
+
+  --riffle-card-bg: #2b2b2b;
+  --riffle-card-border: rgba(255, 255, 255, 0.075);
+  --riffle-card-shadow: 0 1px 2px rgba(0, 0, 0, 0.18);
+  --riffle-card-radius: 10px;
+  --riffle-card-pad: 6px 22px;
+  --riffle-card-gap: 16px;
+  --riffle-card-subtle-bg: rgba(255, 255, 255, 0.04);
+  --riffle-row-border: rgba(255, 255, 255, 0.06);
+  --riffle-setting-pad-y: 15px;
+  --riffle-card-title-size: 15px;
+
+  --riffle-tile-bg: rgba(96, 205, 255, 0.12);
+  --riffle-tile-fg: #7dd3fc;
+  --riffle-tile-radius: 7px;
+  --riffle-tile-size: 38px;
+  --riffle-row-title-size: 14px;
+  --riffle-row-desc-size: 12.5px;
+
+  --riffle-input-bg: #1f1f1f;
+  --riffle-input-bg-hover: #242424;
+  --riffle-input-border: rgba(255, 255, 255, 0.1);
+  --riffle-input-focus-border: #60cdff;
+  --riffle-input-radius: 6px;
+  --riffle-input-pad-x: 12px;
+  --riffle-input-height: 36px;
+
+  --riffle-button-bg: #323232;
+  --riffle-button-bg-hover: #3b3b3b;
+  --riffle-button-bg-active: #303030;
+  --riffle-button-text: #ffffff;
+  --riffle-button-border: rgba(255, 255, 255, 0.09);
+  --riffle-button-radius: 6px;
+  --riffle-button-height: 36px;
+  --riffle-primary-bg: #60cdff;
+  --riffle-primary-bg-hover: #7ad7ff;
+  --riffle-primary-bg-active: #4fbfec;
+  --riffle-primary-text: #002534;
+  --riffle-primary-border: transparent;
+  --riffle-danger-text: #ffb3b3;
+  --riffle-danger-border: rgba(255, 122, 122, 0.32);
+  --riffle-danger-bg: rgba(255, 122, 122, 0.08);
+  --riffle-danger-bg-hover: rgba(255, 122, 122, 0.17);
+
+  --riffle-notice-ok-bg: rgba(110, 220, 160, 0.12);
+  --riffle-notice-ok-border: rgba(110, 220, 160, 0.25);
+  --riffle-notice-ok-text: #a8efc8;
+  --riffle-notice-error-bg: rgba(255, 122, 122, 0.12);
+  --riffle-notice-error-border: rgba(255, 122, 122, 0.28);
+  --riffle-notice-error-text: #ffc2c2;
+
+  --riffle-badge-bg: rgba(255, 255, 255, 0.08);
+  --riffle-badge-text: rgba(255, 255, 255, 0.64);
+  --riffle-code-text: #7dd3fc;
+  --riffle-code-bg: rgba(255, 255, 255, 0.05);
+
+  --riffle-switch-w: 40px;
+  --riffle-switch-h: 20px;
+  --riffle-switch-knob: 12px;
+  --riffle-switch-track-off: rgba(255, 255, 255, 0.12);
+  --riffle-switch-track-off-border: rgba(255, 255, 255, 0.45);
+  --riffle-switch-track-on: #60cdff;
+  --riffle-switch-knob-on: #002534;
+  --riffle-switch-knob-off: rgba(255, 255, 255, 0.85);
+
+  --riffle-checkbox-bg: transparent;
+  --riffle-checkbox-border: rgba(255, 255, 255, 0.5);
+  --riffle-checkbox-checked-bg: #60cdff;
+  --riffle-checkbox-checked-fg: #002534;
+  --riffle-checkbox-radius: 3px;
+
+  --riffle-popover-bg: #2d2d2d;
+  --riffle-popover-border: rgba(255, 255, 255, 0.1);
+  --riffle-popover-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  --riffle-option-hover-bg: rgba(255, 255, 255, 0.07);
+  --riffle-option-selected-bg: rgba(96, 205, 255, 0.16);
+  --riffle-option-selected-text: #ffffff;
+
+  --riffle-modal-bg: #2b2b2b;
+  --riffle-modal-border: rgba(255, 255, 255, 0.1);
+  --riffle-modal-backdrop: rgba(0, 0, 0, 0.45);
+  --riffle-modal-shadow: 0 26px 70px rgba(0, 0, 0, 0.55);
+  --riffle-modal-radius: 12px;
+}
+
+/* ==========================================================================
+   Flow · Windows 11 —— 浅色
+   ========================================================================== */
+
+:root[data-skin="win11"][data-color-mode="light"] {
+  --riffle-window-bg: rgba(250, 250, 250, 0.84);
+  --riffle-window-rgb: 250, 250, 250;
+  --riffle-window-alpha-base: 0.84;
+  --riffle-window-border: rgba(0, 0, 0, 0.07);
+  --riffle-window-shadow: 0 18px 48px rgba(0, 0, 0, 0.2);
+  --riffle-window-sheen: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.7) 0%,
+    rgba(255, 255, 255, 0.12) 14%,
+    rgba(255, 255, 255, 0) 30%
+  );
+  --riffle-text: #1a1a1a;
+  --riffle-text-dim: rgba(0, 0, 0, 0.48);
+  --riffle-text-faint: rgba(0, 0, 0, 0.3);
+  --riffle-accent: #005fb8;
+  --riffle-accent-contrast: #ffffff;
+  --riffle-highlight: #005fb8;
+  --riffle-placeholder: rgba(0, 0, 0, 0.36);
+  --riffle-caret: #005fb8;
+  --riffle-separator: rgba(0, 0, 0, 0.07);
+  --riffle-search-icon: rgba(0, 0, 0, 0.3);
+  --riffle-row-hover-bg: rgba(0, 0, 0, 0.035);
+  --riffle-row-selected-bg: linear-gradient(90deg, rgba(0, 0, 0, 0.08), rgba(0, 0, 0, 0.042));
+  --riffle-row-selected-text: #111111;
+  --riffle-row-selected-dim: rgba(0, 0, 0, 0.56);
+  --riffle-row-selected-highlight: #005fb8;
+  --riffle-row-selected-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.045);
+  --riffle-row-rail-bg: #005fb8;
+  --riffle-rail-glow: 0 0 8px rgba(0, 95, 184, 0.35);
+  --riffle-row-icon-placeholder: rgba(0, 0, 0, 0.07);
+  --riffle-clear-bg: rgba(0, 0, 0, 0.055);
+  --riffle-clear-bg-hover: rgba(0, 0, 0, 0.11);
+  --riffle-clear-text: rgba(0, 0, 0, 0.5);
+  --riffle-toast-bg: rgba(255, 255, 255, 0.97);
+  --riffle-toast-text: #b3261e;
+  --riffle-toast-border: rgba(196, 43, 28, 0.28);
+  --riffle-scroll-thumb: rgba(0, 0, 0, 0.18);
+  --riffle-scroll-thumb-hover: rgba(0, 0, 0, 0.32);
+
+  --riffle-app-bg: #f3f3f3;
+  --riffle-app-bg-image: radial-gradient(900px 460px at 88% -12%, rgba(0, 95, 184, 0.06), transparent 62%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.5), transparent 30%);
+  --riffle-sidebar-bg: #ebebeb;
+  --riffle-sidebar-border: rgba(0, 0, 0, 0.06);
+  --riffle-nav-text: rgba(0, 0, 0, 0.62);
+  --riffle-nav-hover-bg: rgba(0, 0, 0, 0.04);
+  --riffle-nav-active-bg: rgba(0, 0, 0, 0.055);
+  --riffle-nav-active-text: #1a1a1a;
+  --riffle-nav-rail-bg: #005fb8;
+  --riffle-card-bg: #ffffff;
+  --riffle-card-border: rgba(0, 0, 0, 0.065);
+  --riffle-card-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+  --riffle-card-subtle-bg: rgba(0, 0, 0, 0.035);
+  --riffle-row-border: rgba(0, 0, 0, 0.06);
+  --riffle-tile-bg: rgba(0, 95, 184, 0.085);
+  --riffle-tile-fg: #005fb8;
+  --riffle-input-bg: #ffffff;
+  --riffle-input-bg-hover: #fafafa;
+  --riffle-input-border: rgba(0, 0, 0, 0.14);
+  --riffle-input-focus-border: #005fb8;
+  --riffle-button-bg: #fbfbfb;
+  --riffle-button-bg-hover: #f3f3f3;
+  --riffle-button-bg-active: #ececec;
+  --riffle-button-text: #1a1a1a;
+  --riffle-button-border: rgba(0, 0, 0, 0.12);
+  --riffle-primary-bg: #005fb8;
+  --riffle-primary-bg-hover: #0067c0;
+  --riffle-primary-bg-active: #00549f;
+  --riffle-primary-text: #ffffff;
+  --riffle-danger-text: #b3261e;
+  --riffle-danger-border: rgba(196, 43, 28, 0.3);
+  --riffle-danger-bg: rgba(196, 43, 28, 0.06);
+  --riffle-danger-bg-hover: rgba(196, 43, 28, 0.12);
+  --riffle-notice-ok-bg: rgba(16, 124, 16, 0.08);
+  --riffle-notice-ok-border: rgba(16, 124, 16, 0.22);
+  --riffle-notice-ok-text: #0f7b0f;
+  --riffle-notice-error-bg: rgba(196, 43, 28, 0.08);
+  --riffle-notice-error-border: rgba(196, 43, 28, 0.25);
+  --riffle-notice-error-text: #b3261e;
+  --riffle-badge-bg: rgba(0, 0, 0, 0.055);
+  --riffle-badge-text: rgba(0, 0, 0, 0.58);
+  --riffle-code-text: #005fb8;
+  --riffle-code-bg: rgba(0, 95, 184, 0.07);
+  --riffle-switch-track-off: rgba(0, 0, 0, 0.04);
+  --riffle-switch-track-off-border: rgba(0, 0, 0, 0.42);
+  --riffle-switch-track-on: #005fb8;
+  --riffle-switch-knob-on: #ffffff;
+  --riffle-switch-knob-off: rgba(0, 0, 0, 0.62);
+  --riffle-checkbox-border: rgba(0, 0, 0, 0.45);
+  --riffle-checkbox-checked-bg: #005fb8;
+  --riffle-checkbox-checked-fg: #ffffff;
+  --riffle-popover-bg: #ffffff;
+  --riffle-popover-border: rgba(0, 0, 0, 0.1);
+  --riffle-popover-shadow: 0 10px 30px rgba(0, 0, 0, 0.16);
+  --riffle-option-hover-bg: rgba(0, 0, 0, 0.045);
+  --riffle-option-selected-bg: rgba(0, 95, 184, 0.1);
+  --riffle-option-selected-text: #005fb8;
+  --riffle-modal-bg: #ffffff;
+  --riffle-modal-border: rgba(0, 0, 0, 0.09);
+  --riffle-modal-backdrop: rgba(0, 0, 0, 0.28);
+  --riffle-modal-shadow: 0 26px 70px rgba(0, 0, 0, 0.22);
+}
+
+/* ==========================================================================
+   Flow · Windows 10 —— 经典 Flow 亚克力风格（更方正、更紧凑、经典蓝）
+   ========================================================================== */
+
+:root[data-skin="win10"] {
+  --riffle-window-radius: 8px;
+  --riffle-window-sheen: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.055) 0%,
+    rgba(255, 255, 255, 0) 24%
+  );
+  --riffle-header-height: 62px;
+  --riffle-header-pad-x: 20px;
+  --riffle-input-size: 22px;
+  --riffle-row-radius: 5px;
+  --riffle-row-height: 58px;
+  --riffle-row-pad-x: 14px;
+  --riffle-row-gap: 13px;
+  --riffle-row-icon-size: 35px;
+  --riffle-row-title-size: 15px;
+  --riffle-row-sub-size: 12px;
+  --riffle-list-pad: 6px 8px 10px;
+  --riffle-nav-radius: 0px;
+  --riffle-nav-active-bg: #0078d4;
+  --riffle-nav-active-text: #ffffff;
+  --riffle-nav-rail-width: 0px;
+  --riffle-app-bg-image: none;
+  --riffle-card-radius: 5px;
+  --riffle-card-pad: 4px 18px;
+  --riffle-card-gap: 12px;
+  --riffle-card-shadow: none;
+  --riffle-setting-pad-y: 12px;
+  --riffle-input-height: 34px;
+  --riffle-input-radius: 3px;
+  --riffle-button-height: 34px;
+  --riffle-button-radius: 3px;
+  --riffle-modal-radius: 6px;
+  --riffle-tile-radius: 5px;
+  --riffle-tile-size: 36px;
+  --riffle-title-size: 26px;
+  --riffle-section-gap: 14px;
+}
+
+:root[data-skin="win10"][data-color-mode="dark"] {
+  --riffle-window-bg: rgba(20, 20, 20, 0.9);
+  --riffle-window-rgb: 20, 20, 20;
+  --riffle-window-alpha-base: 0.9;
+  --riffle-window-border: rgba(255, 255, 255, 0.1);
+  --riffle-window-shadow: 0 12px 34px rgba(0, 0, 0, 0.5);
+  --riffle-accent: #4cc2ff;
+  --riffle-highlight: #4cc2ff;
+  --riffle-caret: #4cc2ff;
+  --riffle-search-icon: rgba(255, 255, 255, 0.3);
+  --riffle-row-selected-bg: rgba(255, 255, 255, 0.1);
+  --riffle-row-selected-highlight: #ffffff;
+  --riffle-row-selected-shadow: none;
+  --riffle-row-rail-bg: transparent;
+  --riffle-app-bg: #1b1b1b;
+  --riffle-sidebar-bg: #141414;
+  --riffle-nav-text: rgba(255, 255, 255, 0.68);
+  --riffle-nav-hover-bg: rgba(255, 255, 255, 0.07);
+  --riffle-nav-active-bg: #0078d4;
+  --riffle-nav-active-text: #ffffff;
+  --riffle-card-bg: #242424;
+  --riffle-card-border: #333333;
+  --riffle-row-border: #303030;
+  --riffle-tile-bg: rgba(76, 194, 255, 0.1);
+  --riffle-tile-fg: #4cc2ff;
+  --riffle-input-bg: #1a1a1a;
+  --riffle-input-border: #3d3d3d;
+  --riffle-input-focus-border: #4cc2ff;
+  --riffle-button-bg: #2d2d2d;
+  --riffle-button-bg-hover: #363636;
+  --riffle-button-border: #3d3d3d;
+  --riffle-primary-bg: #0078d4;
+  --riffle-primary-bg-hover: #1a88e0;
+  --riffle-primary-bg-active: #006cbe;
+  --riffle-primary-text: #ffffff;
+  --riffle-switch-track-on: #4cc2ff;
+  --riffle-switch-knob-on: #00202e;
+  --riffle-checkbox-checked-bg: #4cc2ff;
+  --riffle-checkbox-checked-fg: #00202e;
+  --riffle-modal-bg: #242424;
+  --riffle-popover-bg: #262626;
+  --riffle-popover-border: #3d3d3d;
+  --riffle-option-selected-bg: rgba(0, 120, 212, 0.3);
+  --riffle-option-selected-text: #ffffff;
+  --riffle-code-text: #4cc2ff;
+  --riffle-code-bg: rgba(76, 194, 255, 0.08);
+  --riffle-sidebar-border: #2b2b2b;
+}
+
+:root[data-skin="win10"][data-color-mode="light"] {
+  --riffle-window-bg: rgba(240, 240, 240, 0.9);
+  --riffle-window-rgb: 240, 240, 240;
+  --riffle-window-alpha-base: 0.9;
+  --riffle-window-border: rgba(0, 0, 0, 0.14);
+  --riffle-window-shadow: 0 12px 34px rgba(0, 0, 0, 0.22);
+  --riffle-text: #1f1f1f;
+  --riffle-text-dim: rgba(0, 0, 0, 0.5);
+  --riffle-text-faint: rgba(0, 0, 0, 0.32);
+  --riffle-accent: #0078d4;
+  --riffle-accent-contrast: #ffffff;
+  --riffle-highlight: #006cbe;
+  --riffle-placeholder: rgba(0, 0, 0, 0.38);
+  --riffle-caret: #0078d4;
+  --riffle-separator: rgba(0, 0, 0, 0.09);
+  --riffle-search-icon: rgba(0, 0, 0, 0.32);
+  --riffle-row-hover-bg: rgba(0, 0, 0, 0.045);
+  --riffle-row-selected-bg: rgba(0, 0, 0, 0.085);
+  --riffle-row-selected-text: #111111;
+  --riffle-row-selected-dim: rgba(0, 0, 0, 0.58);
+  --riffle-row-selected-highlight: #006cbe;
+  --riffle-row-selected-shadow: none;
+  --riffle-row-rail-bg: transparent;
+  --riffle-row-icon-placeholder: rgba(0, 0, 0, 0.08);
+  --riffle-clear-bg: rgba(0, 0, 0, 0.06);
+  --riffle-clear-bg-hover: rgba(0, 0, 0, 0.12);
+  --riffle-clear-text: rgba(0, 0, 0, 0.52);
+  --riffle-toast-bg: rgba(255, 255, 255, 0.97);
+  --riffle-toast-text: #b3261e;
+  --riffle-toast-border: rgba(196, 43, 28, 0.28);
+  --riffle-scroll-thumb: rgba(0, 0, 0, 0.2);
+  --riffle-scroll-thumb-hover: rgba(0, 0, 0, 0.35);
+  --riffle-app-bg: #f0f0f0;
+  --riffle-sidebar-bg: #e4e4e4;
+  --riffle-sidebar-border: rgba(0, 0, 0, 0.08);
+  --riffle-nav-text: rgba(0, 0, 0, 0.68);
+  --riffle-nav-hover-bg: rgba(0, 0, 0, 0.05);
+  --riffle-nav-active-bg: #0078d4;
+  --riffle-nav-active-text: #ffffff;
+  --riffle-card-bg: #fafafa;
+  --riffle-card-border: rgba(0, 0, 0, 0.11);
+  --riffle-row-border: rgba(0, 0, 0, 0.085);
+  --riffle-tile-bg: rgba(0, 120, 212, 0.09);
+  --riffle-tile-fg: #0078d4;
+  --riffle-input-bg: #ffffff;
+  --riffle-input-bg-hover: #ffffff;
+  --riffle-input-border: rgba(0, 0, 0, 0.2);
+  --riffle-input-focus-border: #0078d4;
+  --riffle-button-bg: #e6e6e6;
+  --riffle-button-bg-hover: #dcdcdc;
+  --riffle-button-bg-active: #d2d2d2;
+  --riffle-button-text: #1f1f1f;
+  --riffle-button-border: rgba(0, 0, 0, 0.16);
+  --riffle-primary-bg: #0078d4;
+  --riffle-primary-bg-hover: #1a88e0;
+  --riffle-primary-bg-active: #006cbe;
+  --riffle-primary-text: #ffffff;
+  --riffle-danger-text: #b3261e;
+  --riffle-danger-border: rgba(196, 43, 28, 0.3);
+  --riffle-danger-bg: rgba(196, 43, 28, 0.06);
+  --riffle-danger-bg-hover: rgba(196, 43, 28, 0.12);
+  --riffle-notice-ok-bg: rgba(16, 124, 16, 0.08);
+  --riffle-notice-ok-border: rgba(16, 124, 16, 0.22);
+  --riffle-notice-ok-text: #0f7b0f;
+  --riffle-notice-error-bg: rgba(196, 43, 28, 0.08);
+  --riffle-notice-error-border: rgba(196, 43, 28, 0.25);
+  --riffle-notice-error-text: #b3261e;
+  --riffle-badge-bg: rgba(0, 0, 0, 0.06);
+  --riffle-badge-text: rgba(0, 0, 0, 0.6);
+  --riffle-code-text: #006cbe;
+  --riffle-code-bg: rgba(0, 120, 212, 0.07);
+  --riffle-switch-track-off: rgba(0, 0, 0, 0.04);
+  --riffle-switch-track-off-border: rgba(0, 0, 0, 0.45);
+  --riffle-switch-track-on: #0078d4;
+  --riffle-switch-knob-on: #ffffff;
+  --riffle-switch-knob-off: rgba(0, 0, 0, 0.65);
+  --riffle-checkbox-border: rgba(0, 0, 0, 0.48);
+  --riffle-checkbox-checked-bg: #0078d4;
+  --riffle-checkbox-checked-fg: #ffffff;
+  --riffle-popover-bg: #ffffff;
+  --riffle-popover-border: rgba(0, 0, 0, 0.14);
+  --riffle-popover-shadow: 0 10px 26px rgba(0, 0, 0, 0.2);
+  --riffle-option-hover-bg: rgba(0, 0, 0, 0.05);
+  --riffle-option-selected-bg: rgba(0, 120, 212, 0.12);
+  --riffle-option-selected-text: #006cbe;
+  --riffle-modal-bg: #fafafa;
+  --riffle-modal-border: rgba(0, 0, 0, 0.14);
+  --riffle-modal-backdrop: rgba(0, 0, 0, 0.3);
+  --riffle-modal-shadow: 0 22px 60px rgba(0, 0, 0, 0.25);
+}
+
+/* ==========================================================================
+   macOS —— Spotlight 浮窗 + System Settings 设置中心
+   ========================================================================== */
+
+:root[data-skin="macos"] {
+  --riffle-font-family: "Inter Variable", "Inter", "Microsoft YaHei UI", "Microsoft YaHei", sans-serif;
+  --riffle-font-mono: "SF Mono", "JetBrains Mono", "Cascadia Mono", "Consolas", monospace;
+  --riffle-window-radius: 22px;
+  --riffle-window-shadow: 0 30px 80px rgba(0, 0, 0, 0.5), 0 0 0 0.5px rgba(0, 0, 0, 0.35);
+  --riffle-header-height: 70px;
+  --riffle-header-pad-x: 26px;
+  --riffle-input-size: 23px;
+  --riffle-input-weight: 450;
+  --riffle-input-letter-spacing: -0.01em;
+  --riffle-search-icon-size: 23px;
+  --riffle-row-radius: 12px;
+  --riffle-row-height: 60px;
+  --riffle-row-pad-x: 16px;
+  --riffle-row-gap: 14px;
+  --riffle-row-icon-size: 38px;
+  --riffle-row-title-size: 15.5px;
+  --riffle-row-sub-size: 12.5px;
+  --riffle-list-pad: 8px 10px 12px;
+  --riffle-rail-width: 0px;
+  --riffle-rail-bg: transparent;
+  --riffle-sidebar-width: 236px;
+  --riffle-nav-radius: 9px;
+  --riffle-nav-rail-width: 0px;
+  --riffle-nav-active-weight: 500;
+  --riffle-card-radius: 14px;
+  --riffle-card-pad: 6px 20px;
+  --riffle-card-gap: 18px;
+  --riffle-card-shadow: 0 1px 2px rgba(0, 0, 0, 0.05), 0 0 0 0.5px rgba(0, 0, 0, 0.04);
+  --riffle-setting-pad-y: 14px;
+  --riffle-input-radius: 8px;
+  --riffle-input-height: 34px;
+  --riffle-button-radius: 8px;
+  --riffle-button-height: 34px;
+  --riffle-modal-radius: 16px;
+  --riffle-tile-radius: 9px;
+  --riffle-tile-size: 38px;
+  --riffle-title-size: 28px;
+  --riffle-title-weight: 700;
+  --riffle-title-letter-spacing: -0.022em;
+  --riffle-nav-active-weight: 600;
+}
+
+:root[data-skin="macos"][data-color-mode="dark"] {
+  --riffle-window-bg: rgba(30, 30, 34, 0.62);
+  --riffle-window-rgb: 30, 30, 34;
+  --riffle-window-alpha-base: 0.62;
+  --riffle-window-border: rgba(255, 255, 255, 0.13);
+  --riffle-window-sheen: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.11) 0%,
+    rgba(255, 255, 255, 0) 26%
+  );
+  --riffle-text: #f5f5f7;
+  --riffle-text-dim: rgba(255, 255, 255, 0.54);
+  --riffle-text-faint: rgba(255, 255, 255, 0.34);
+  --riffle-accent: #0a84ff;
+  --riffle-accent-contrast: #ffffff;
+  --riffle-highlight: #6cb6ff;
+  --riffle-placeholder: rgba(255, 255, 255, 0.42);
+  --riffle-caret: #0a84ff;
+  --riffle-separator: rgba(255, 255, 255, 0.08);
+  --riffle-search-icon: rgba(255, 255, 255, 0.52);
+  --riffle-row-hover-bg: rgba(255, 255, 255, 0.06);
+  --riffle-row-selected-bg: linear-gradient(180deg, #2b93ff 0%, #0a7df2 100%);
+  --riffle-row-selected-text: #ffffff;
+  --riffle-row-selected-dim: rgba(255, 255, 255, 0.86);
+  --riffle-row-selected-highlight: #ffffff;
+  --riffle-row-selected-shadow: 0 4px 14px rgba(10, 132, 255, 0.42),
+    inset 0 1px 0 rgba(255, 255, 255, 0.28);
+  --riffle-row-icon-placeholder: rgba(255, 255, 255, 0.1);
+  --riffle-clear-bg: rgba(255, 255, 255, 0.12);
+  --riffle-clear-bg-hover: rgba(255, 255, 255, 0.2);
+  --riffle-clear-text: rgba(255, 255, 255, 0.62);
+  --riffle-toast-bg: rgba(44, 44, 48, 0.96);
+  --riffle-toast-text: #ffd9d3;
+  --riffle-toast-border: rgba(255, 122, 122, 0.35);
+  --riffle-scroll-thumb: rgba(255, 255, 255, 0.24);
+  --riffle-scroll-thumb-hover: rgba(255, 255, 255, 0.4);
+
+  --riffle-app-bg: #1e1e20;
+  --riffle-app-bg-image: radial-gradient(820px 420px at 18% -18%, rgba(10, 132, 255, 0.1), transparent 62%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.02), transparent 26%);
+  --riffle-sidebar-bg: #262629;
+  --riffle-sidebar-border: rgba(255, 255, 255, 0.07);
+  --riffle-nav-text: rgba(255, 255, 255, 0.68);
+  --riffle-nav-hover-bg: rgba(255, 255, 255, 0.055);
+  --riffle-nav-active-bg: rgba(255, 255, 255, 0.11);
+  --riffle-nav-active-text: #ffffff;
+  --riffle-nav-active-weight: 600;
+  --riffle-card-bg: #2c2c2e;
+  --riffle-card-border: rgba(255, 255, 255, 0.06);
+  --riffle-card-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+  --riffle-card-subtle-bg: rgba(255, 255, 255, 0.055);
+  --riffle-row-border: rgba(255, 255, 255, 0.07);
+  --riffle-tile-bg: rgba(10, 132, 255, 0.18);
+  --riffle-tile-fg: #64b5ff;
+  --riffle-input-bg: rgba(255, 255, 255, 0.07);
+  --riffle-input-bg-hover: rgba(255, 255, 255, 0.1);
+  --riffle-input-border: rgba(255, 255, 255, 0.12);
+  --riffle-input-focus-border: #0a84ff;
+  --riffle-button-bg: rgba(255, 255, 255, 0.1);
+  --riffle-button-bg-hover: rgba(255, 255, 255, 0.16);
+  --riffle-button-bg-active: rgba(255, 255, 255, 0.08);
+  --riffle-button-text: #f5f5f7;
+  --riffle-button-border: rgba(255, 255, 255, 0.1);
+  --riffle-primary-bg: #0a84ff;
+  --riffle-primary-bg-hover: #2a94ff;
+  --riffle-primary-bg-active: #0071db;
+  --riffle-primary-text: #ffffff;
+  --riffle-danger-text: #ffb3b3;
+  --riffle-danger-border: rgba(255, 122, 122, 0.3);
+  --riffle-danger-bg: rgba(255, 122, 122, 0.1);
+  --riffle-danger-bg-hover: rgba(255, 122, 122, 0.18);
+  --riffle-notice-ok-bg: rgba(48, 209, 88, 0.14);
+  --riffle-notice-ok-border: rgba(48, 209, 88, 0.28);
+  --riffle-notice-ok-text: #a1eeb4;
+  --riffle-notice-error-bg: rgba(255, 69, 58, 0.14);
+  --riffle-notice-error-border: rgba(255, 69, 58, 0.3);
+  --riffle-notice-error-text: #ffc2c2;
+  --riffle-badge-bg: rgba(255, 255, 255, 0.1);
+  --riffle-badge-text: rgba(255, 255, 255, 0.64);
+  --riffle-code-text: #64b5ff;
+  --riffle-code-bg: rgba(10, 132, 255, 0.14);
+  --riffle-switch-track-off: rgba(255, 255, 255, 0.14);
+  --riffle-switch-track-off-border: transparent;
+  --riffle-switch-track-on: #0a84ff;
+  --riffle-switch-knob-on: #ffffff;
+  --riffle-switch-knob-off: rgba(255, 255, 255, 0.86);
+  --riffle-checkbox-border: rgba(255, 255, 255, 0.42);
+  --riffle-checkbox-checked-bg: #0a84ff;
+  --riffle-checkbox-checked-fg: #ffffff;
+  --riffle-popover-bg: #323236;
+  --riffle-popover-border: rgba(255, 255, 255, 0.12);
+  --riffle-popover-shadow: 0 14px 36px rgba(0, 0, 0, 0.55);
+  --riffle-option-hover-bg: rgba(255, 255, 255, 0.07);
+  --riffle-option-selected-bg: rgba(10, 132, 255, 0.28);
+  --riffle-option-selected-text: #ffffff;
+  --riffle-modal-bg: #2c2c2e;
+  --riffle-modal-border: rgba(255, 255, 255, 0.1);
+  --riffle-modal-backdrop: rgba(0, 0, 0, 0.45);
+  --riffle-modal-shadow: 0 30px 80px rgba(0, 0, 0, 0.6);
+}
+
+:root[data-skin="macos"][data-color-mode="light"] {
+  --riffle-window-bg: rgba(246, 246, 248, 0.72);
+  --riffle-window-rgb: 246, 246, 248;
+  --riffle-window-alpha-base: 0.72;
+  --riffle-window-border: rgba(0, 0, 0, 0.09);
+  --riffle-window-shadow: 0 30px 80px rgba(0, 0, 0, 0.3), 0 0 0 0.5px rgba(0, 0, 0, 0.12);
+  --riffle-window-sheen: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.65) 0%,
+    rgba(255, 255, 255, 0) 26%
+  );
+  --riffle-text: #1d1d1f;
+  --riffle-text-dim: rgba(0, 0, 0, 0.5);
+  --riffle-text-faint: rgba(0, 0, 0, 0.3);
+  --riffle-accent: #007aff;
+  --riffle-accent-contrast: #ffffff;
+  --riffle-highlight: #0066d6;
+  --riffle-placeholder: rgba(0, 0, 0, 0.36);
+  --riffle-caret: #007aff;
+  --riffle-separator: rgba(0, 0, 0, 0.07);
+  --riffle-search-icon: rgba(0, 0, 0, 0.42);
+  --riffle-row-hover-bg: rgba(0, 0, 0, 0.04);
+  --riffle-row-selected-bg: linear-gradient(180deg, #2c8fff 0%, #0071eb 100%);
+  --riffle-row-selected-text: #ffffff;
+  --riffle-row-selected-dim: rgba(255, 255, 255, 0.88);
+  --riffle-row-selected-highlight: #ffffff;
+  --riffle-row-selected-shadow: 0 4px 14px rgba(0, 122, 255, 0.36),
+    inset 0 1px 0 rgba(255, 255, 255, 0.3);
+  --riffle-row-icon-placeholder: rgba(0, 0, 0, 0.07);
+  --riffle-clear-bg: rgba(0, 0, 0, 0.055);
+  --riffle-clear-bg-hover: rgba(0, 0, 0, 0.11);
+  --riffle-clear-text: rgba(0, 0, 0, 0.5);
+  --riffle-toast-bg: rgba(255, 255, 255, 0.97);
+  --riffle-toast-text: #b3261e;
+  --riffle-toast-border: rgba(196, 43, 28, 0.28);
+  --riffle-scroll-thumb: rgba(0, 0, 0, 0.2);
+  --riffle-scroll-thumb-hover: rgba(0, 0, 0, 0.36);
+
+  --riffle-app-bg: #f5f5f7;
+  --riffle-app-bg-image: radial-gradient(820px 420px at 18% -18%, rgba(0, 122, 255, 0.07), transparent 62%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.55), transparent 26%);
+  --riffle-sidebar-bg: #e9e9ed;
+  --riffle-sidebar-border: rgba(0, 0, 0, 0.07);
+  --riffle-nav-text: rgba(0, 0, 0, 0.66);
+  --riffle-nav-hover-bg: rgba(0, 0, 0, 0.045);
+  --riffle-nav-active-bg: rgba(0, 0, 0, 0.075);
+  --riffle-nav-active-text: #1d1d1f;
+  --riffle-nav-active-weight: 600;
+  --riffle-card-bg: #ffffff;
+  --riffle-card-border: rgba(0, 0, 0, 0.055);
+  --riffle-card-shadow: 0 1px 2px rgba(0, 0, 0, 0.05), 0 0 0 0.5px rgba(0, 0, 0, 0.035);
+  --riffle-card-subtle-bg: rgba(0, 0, 0, 0.035);
+  --riffle-row-border: rgba(0, 0, 0, 0.07);
+  --riffle-tile-bg: rgba(0, 122, 255, 0.1);
+  --riffle-tile-fg: #007aff;
+  --riffle-input-bg: #ffffff;
+  --riffle-input-bg-hover: #fafafa;
+  --riffle-input-border: rgba(0, 0, 0, 0.14);
+  --riffle-input-focus-border: #007aff;
+  --riffle-button-bg: #ffffff;
+  --riffle-button-bg-hover: #f4f4f6;
+  --riffle-button-bg-active: #eaecef;
+  --riffle-button-text: #1d1d1f;
+  --riffle-button-border: rgba(0, 0, 0, 0.13);
+  --riffle-primary-bg: #007aff;
+  --riffle-primary-bg-hover: #1a88ff;
+  --riffle-primary-bg-active: #0068db;
+  --riffle-primary-text: #ffffff;
+  --riffle-danger-text: #c42b1c;
+  --riffle-danger-border: rgba(196, 43, 28, 0.28);
+  --riffle-danger-bg: rgba(196, 43, 28, 0.06);
+  --riffle-danger-bg-hover: rgba(196, 43, 28, 0.12);
+  --riffle-notice-ok-bg: rgba(36, 138, 61, 0.08);
+  --riffle-notice-ok-border: rgba(36, 138, 61, 0.22);
+  --riffle-notice-ok-text: #1e7a35;
+  --riffle-notice-error-bg: rgba(196, 43, 28, 0.08);
+  --riffle-notice-error-border: rgba(196, 43, 28, 0.25);
+  --riffle-notice-error-text: #b3261e;
+  --riffle-badge-bg: rgba(0, 0, 0, 0.055);
+  --riffle-badge-text: rgba(0, 0, 0, 0.56);
+  --riffle-code-text: #0066d6;
+  --riffle-code-bg: rgba(0, 122, 255, 0.08);
+  --riffle-switch-track-off: rgba(0, 0, 0, 0.1);
+  --riffle-switch-track-off-border: transparent;
+  --riffle-switch-track-on: #007aff;
+  --riffle-switch-knob-on: #ffffff;
+  --riffle-switch-knob-off: #ffffff;
+  --riffle-checkbox-border: rgba(0, 0, 0, 0.35);
+  --riffle-checkbox-checked-bg: #007aff;
+  --riffle-checkbox-checked-fg: #ffffff;
+  --riffle-popover-bg: #ffffff;
+  --riffle-popover-border: rgba(0, 0, 0, 0.1);
+  --riffle-popover-shadow: 0 14px 36px rgba(0, 0, 0, 0.18);
+  --riffle-option-hover-bg: rgba(0, 0, 0, 0.045);
+  --riffle-option-selected-bg: rgba(0, 122, 255, 0.12);
+  --riffle-option-selected-text: #0066d6;
+  --riffle-modal-bg: #ffffff;
+  --riffle-modal-border: rgba(0, 0, 0, 0.08);
+  --riffle-modal-backdrop: rgba(0, 0, 0, 0.25);
+  --riffle-modal-shadow: 0 30px 80px rgba(0, 0, 0, 0.25);
+}
+
+/* 阴影色自定义：浅色下更轻 */
+:root[data-skin="macos"][data-color-mode="light"] {
+  --riffle-card-shadow: 0 1px 2px rgba(0, 0, 0, 0.05), 0 0 0 0.5px rgba(0, 0, 0, 0.035);
+}
+
+/* ==========================================================================
+   浮窗：三套皮肤的结构差异
+   ========================================================================== */
+
+/* Flow 皮肤（Win11 / Win10）：搜索图标在右，无回车提示以外的装饰；Win11 选中行左侧强调竖条 */
+:root[data-skin="win11"] .launcher__search-icon,
+:root[data-skin="win10"] .launcher__search-icon {
+  order: 3;
+}
+
+:root[data-skin="win11"] .launcher__input,
+:root[data-skin="win10"] .launcher__input {
+  order: 1;
+}
+
+:root[data-skin="win11"] .launcher__clear,
+:root[data-skin="win10"] .launcher__clear {
+  order: 2;
+}
+
+/* macOS：Spotlight —— 搜索图标在左，图标在行右侧，蓝色胶囊选中，无回车提示符 */
+:root[data-skin="macos"] .launcher__search-icon {
+  order: 1;
+}
+
+:root[data-skin="macos"] .launcher__input {
+  order: 2;
+}
+
+:root[data-skin="macos"] .launcher__clear {
+  order: 3;
+}
+
+:root[data-skin="macos"] .row-icon {
+  order: 3;
+}
+
+:root[data-skin="macos"] .row-text {
+  order: 1;
+}
+
+:root[data-skin="macos"] .row-hint {
+  order: 2;
+}
+
+:root[data-skin="macos"] .launcher__search {
+  border-bottom-color: var(--riffle-separator);
+}
+
+/* ==========================================================================
+   动效
+   ========================================================================== */
+
+@keyframes riffle-launcher-in {
+  from {
+    opacity: 0;
+    transform: translateY(-8px) scale(0.975);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.launcher.is-entering {
+  animation: riffle-launcher-in var(--riffle-anim-duration, 170ms) var(--riffle-ease);
+}
+
+@keyframes riffle-tab-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes riffle-modal-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes riffle-pop-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.tab {
+  animation: riffle-tab-in 190ms var(--riffle-ease);
+}
+
+.modal {
+  animation: riffle-modal-in 180ms var(--riffle-ease);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .launcher.is-entering,
+  .tab,
+  .modal,
+  .select__popover {
+    animation: none;
+  }
+  .row,
+  .settings__nav-item,
+  .btn,
+  .input {
+    transition: none;
+  }
+}

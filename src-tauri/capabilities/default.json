@@ -1,0 +1,7 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "default",
+  "description": "Default capability for Riffle windows",
+  "windows": ["launcher", "settings"],
+  "permissions": ["core:default", "dialog:default"]
+}
