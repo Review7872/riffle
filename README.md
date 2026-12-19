@@ -101,6 +101,42 @@ npm run build                                # 前端 TypeScript 检查与构建
 python scripts/gen-icons.py                  # 从 assets/icon-source.webp 重新生成全套图标
 ```
 
+## 性能对比：Riffle vs Flow Launcher
+
+以下为同一台机器上的本地实测数据（2026-12-19），仅代表该环境，内存会随 WebView2 版本与使用状态有 ±10% 左右波动。
+
+**测试环境**
+
+- 系统：Windows 10 Pro for Workstations（10.0.19045，x64）
+- CPU：AMD Ryzen 5 9600X（6 核 12 线程）
+- 内存：16 GB（系统可用 15.2 GB）
+- 对比版本：Flow Launcher **2.0.3**（`%LOCALAPPDATA%\FlowLauncher\app-2.0.3`） vs Riffle **0.1.0** Release（安装版）
+- WebView2 Runtime：159.0.4402.55
+
+| 指标 | Flow Launcher 2.0.3 | Riffle 0.1.0 |
+| --- | --- | --- |
+| 安装占用 | 约 237 MB | 约 **9.7 MB**（单 exe，WebView2 使用系统运行时） |
+| 后台进程数 | 1 | 8（主进程 + 7 个 WebView2 子进程） |
+| 空闲内存 · 工作集（含子进程） | **279.9 MB**（占内存 1.80%） | 555.0 MB（占内存 3.58%） |
+| 空闲内存 · 私有内存（Private Bytes） | **159.8 MB**（占内存 1.03%） | 349.0 MB（占内存 2.25%） |
+| 空闲 CPU | **≈ 0%**（12 秒内 CPU 时间 ≈ 0） | 0.12% 单核（整机 0.01%，12 秒内 15.6 ms） |
+| 启动到主窗口创建 | 2.3–4.4 秒（3 次中位数 3.0 秒） | **31–32 毫秒**（中位数 32 ms） |
+| 启动到首次热键唤出窗口 | 2.8–4.9 秒（3 次中位数 3.6 秒） | **0.34 秒**（中位数 0.34 s，含测试固定 0.25 s 等待） |
+| 热键按下 → 窗口可见 | 中位数 18.9 ms（18.2–20.7 ms，n=6） | 中位数 21.3 ms（19.3–23.6 ms，n=6） |
+| 核心搜索延迟（1008 条目） | 未按同口径测试 | 1.23 ms/次（2000 次搜索均值，release 构建） |
+
+**测试方法**
+
+- 内存 / CPU / 进程数：两者均冷启动后按各自热键唤出一次再隐藏，静置 5 秒，以 1 秒间隔采样 12 次取平均；按进程树汇总（Riffle 包含全部 `msedgewebview2.exe` 子进程），内存占比按系统可用总内存 15.2 GB 计算。
+- 启动时间：结束进程后重新启动，记录从 `CreateProcess` 到主窗口句柄创建的时间，以及随后按热键唤出窗口可见的总耗时，各跑 3 次；系统文件缓存已热。
+- 热键延迟：通过系统级合成按键（Flow：`Alt+Space`；Riffle：`Alt+Shift+Space`）触发，从按键按下到 `IsWindowVisible` 为真计时，各测 6 次。
+- 核心搜索：`cargo test -p riffle-core --release performance_1000_items -- --nocapture`。
+
+**结论**
+
+- **Riffle 领先**：启动速度（主窗口创建约快两个数量级，首次可唤出约 0.3 秒 vs 3.6 秒）、安装体积（约 9.7 MB vs 237 MB，约为其 1/24）、空闲 CPU 几乎相同（均 < 0.15% 单核），热键唤起延迟基本持平（差距约 2 ms）。
+- **Flow Launcher 领先**：后台内存占用更低（工作集约 1/2，私有内存约 45%），且为单进程；Riffle 基于 WebView2 的多进程架构与预先创建的浮窗/设置窗口是常驻内存较高的主要原因，后续可通过延迟初始化设置页面进一步降低。
+
 ## 许可证
 
 本项目采用 [MIT 许可证](LICENSE)。拼音短语词典来自 [mozillazg/phrase-pinyin-data](https://github.com/mozillazg/phrase-pinyin-data)（MIT），许可文件位于 `crates/core/data/LICENSE-phrase-pinyin-data.txt`。
